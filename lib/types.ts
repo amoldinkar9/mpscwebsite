@@ -80,3 +80,5 @@ export interface PublicContent {
   testimonials: Testimonial[];
   faqs: FAQ[];
 }
+
+export type SiteSettings = Record<string, string>;

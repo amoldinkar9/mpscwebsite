@@ -1,97 +1,50 @@
-import Image from "next/image";
+import { Lock, Zap, Infinity } from "lucide-react";
+import { SiteSettings } from "@/lib/types";
 
-interface HeroProps {
-  imageUrl?: string;
-}
-
-export default function Hero({ imageUrl }: HeroProps) {
+export default function Hero({ settings }: { settings: SiteSettings }) {
   return (
-    <section
-      id="hero"
-      className="bg-cream pt-28 pb-16 md:pt-36 md:pb-24"
-    >
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-          {/* Text */}
-          <div className="animate-fade-in">
-            {/* <p className="text-gold font-semibold uppercase text-[15px] md:text-[17px] mb-4">
-              स्पर्धा परीक्षा विद्यार्थ्यांसाठी
-            </p> */}
-            <h1 className="text-red-500 font-extrabold leading-[1.3] tracking-tight mb-6 w-full whitespace-nowrap"
-              style={{ fontSize: 'clamp(36px, 10.5vw, 75px)' }}>
-              2026 ची मेगा भरती
-            </h1>
-            <h1 className="text-navy font-bold text-[30px] md:text-[40px] leading-[1.3] tracking-tight mb-6">
-              हजारो विद्यार्थी दररोज सराव करत आहेत.
-              <br />
-              तुम्ही मागे तर राहत नाही आहात ना?
-            </h1>
-            {/*<h2 className="text-navy font-extrabold text-[32px] md:text-[36px] leading-[1.3] tracking-tight mb-6">
-              चालू घडामोडी, आता मराठीत.
-            </h2>*/}
-            <p>
+    <section className="w-full bg-white pt-[48px] md:pt-[80px] px-[20px] pb-[40px] md:pb-[80px] flex flex-col items-center text-center">
+      {/* Element 1: Badge */}
+      <div className="bg-[#FAECE7] text-[#993C1D] text-[11px] md:text-[13px] font-bold uppercase rounded-full px-[14px] md:px-[20px] py-[5px] md:py-[8px] tracking-wide mb-[12px] md:mb-[20px]">
+        {settings.hero_badge || "MPSC 2026 • Rajyaseva + Gat-B"}
+      </div>
 
-            </p>
+      {/* Element 2: H1 */}
+      <h1 className="text-[#0C3559] font-bold text-[28px] md:text-[48px] lg:text-[56px] leading-[1.35] max-w-[340px] md:max-w-[800px] mb-[14px] md:mb-[24px]">
+        {settings.hero_h1 || "MPSC Exam आधी Chalu Ghadamodi पक्के करा — फक्त ₹9 मध्ये."}
+      </h1>
 
-            <p className="text-navy-soft font-bold text-lg md:text-xl max-w-[520px] mb-8 leading-relaxed">
-              चालू घडामोडी, आता मराठीत. <br />
-              UPSC, MPSC, तलाठी, सरळसेवा — एका जागी. रोज अपडेट. मोफत.
-            </p>
+      {/* Element 3: Subheadline */}
+      <p className="text-[#6B6B6B] text-[15px] md:text-[18px] leading-[1.8] max-w-[340px] md:max-w-[700px] mb-[24px] md:mb-[32px]">
+        {settings.hero_subheadline || "Current Affairs + Static GS एकत्र Revise करा. Payment नंतर Test लगेच Unlock. Explanation Profile मध्ये Lifetime Save."}
+      </p>
 
-            {/* Buttons */}
-            <div className="flex flex-wrap gap-4 mb-8">
-              <a
-                href="#tests"
-                className="btn-primary px-6 py-3 rounded-md font-semibold text-base"
-              >
-                Start Test
-              </a>
-              <a
-                href="#magazine"
-                className="btn-outline px-6 py-3 rounded-md font-semibold text-base"
-              >
-                Read Magazine
-              </a>
-            </div>
+      {/* Element 4: Primary CTA */}
+      <a
+        href="#tests"
+        className="w-full max-w-[340px] md:max-w-[400px] bg-[#E8580A] text-white font-bold text-[16px] md:text-[18px] rounded-[12px] md:rounded-[16px] py-[16px] md:py-[20px] px-[24px] hover:bg-[#C4480A] transition-colors mb-[6px] block min-h-[52px]"
+      >
+        {settings.hero_cta || "₹9 मध्ये Test सुरू करा"}
+      </a>
+      <p className="text-[#6B6B6B] text-[12px] md:text-[14px] mb-[20px] md:mb-[32px]">
+        {settings.hero_micro_text || "Payment नंतर लगेच Test Unlock — Waiting नाही"}
+      </p>
 
-            {/* Trust strip */}
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted font-semibold text-sm">
-              <span>Current + Static GS</span>
-              <span className="text-gold">•</span>
-              <span>100% मोफत</span>
-              <span className="text-gold">•</span>
-              <span>मराठीत स्पष्टीकरण</span>
-              <span className="text-gold">•</span>
-              <span>Static GS शी जोडलेले</span>
-              <span className="text-gold">•</span>
-              <span>सविस्तर विश्लेषण</span>
-            </div>
-          </div>
-
-          {/* Hero Image */}
-          <div className="animate-fade-in animate-delay-200 flex justify-center md:justify-end">
-            {imageUrl ? (
-              <div className="relative w-full max-w-[400px]" style={{ aspectRatio: "5/6" }}>
-                <Image
-                  src={imageUrl}
-                  alt="चालू घडामोडी हिरो प्रतिमा"
-                  fill
-                  className="rounded-lg object-cover"
-                  sizes="(max-width: 768px) 80vw, 400px"
-                  priority
-                />
-              </div>
-            ) : (
-              <div
-                className="w-full max-w-[400px] border border-navy rounded-lg bg-cream flex items-center justify-center text-navy font-medium text-lg"
-                style={{ aspectRatio: "5/6" }}
-                role="img"
-                aria-label="चालू घडामोडी हिरो प्रतिमा"
-              >
-                हिरो प्रतिमा
-              </div>
-            )}
-          </div>
+      {/* Element 5: Trust Strip */}
+      <div className="flex items-center justify-center gap-2 md:gap-6 max-w-[340px] md:max-w-[800px] mx-auto flex-wrap">
+        <div className="flex items-center gap-1.5 md:gap-2">
+          <Lock size={16} className="text-[#6B6B6B] md:w-[20px] md:h-[20px]" />
+          <span className="text-[12px] md:text-[14px] text-[#6B6B6B]">Secure Payment</span>
+        </div>
+        <div className="w-[1px] h-[12px] md:h-[16px] bg-[#EEEEEE]"></div>
+        <div className="flex items-center gap-1.5 md:gap-2">
+          <Zap size={16} className="text-[#6B6B6B] md:w-[20px] md:h-[20px]" />
+          <span className="text-[12px] md:text-[14px] text-[#6B6B6B]">Instant Access</span>
+        </div>
+        <div className="w-[1px] h-[12px] md:h-[16px] bg-[#EEEEEE]"></div>
+        <div className="flex items-center gap-1.5 md:gap-2">
+          <Infinity size={16} className="text-[#6B6B6B] md:w-[20px] md:h-[20px]" />
+          <span className="text-[12px] md:text-[14px] text-[#6B6B6B]">Lifetime Explanation</span>
         </div>
       </div>
     </section>

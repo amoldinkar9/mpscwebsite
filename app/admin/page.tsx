@@ -3,7 +3,7 @@ import { verifyAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Megaphone, Newspaper, BookOpen, ClipboardList, MessageSquareQuote, HelpCircle, ExternalLink } from "lucide-react";
+import { Megaphone, Newspaper, BookOpen, ClipboardList, MessageSquareQuote, HelpCircle, ExternalLink, Settings } from "lucide-react";
 import Link from "next/link";
 
 async function getCounts() {
@@ -20,6 +20,7 @@ async function getCounts() {
 }
 
 const sections = [
+  { key: "settings", label: "Landing Page", icon: Settings, href: "/admin/settings", color: "text-slate-600", isSettings: true },
   { key: "announcements", label: "Announcements", icon: Megaphone, href: "/admin/announcements", color: "text-orange-600" },
   { key: "gallery", label: "Job Recruitments", icon: Newspaper, href: "/admin/gallery", color: "text-blue-600" },
   { key: "magazines", label: "Magazines", icon: BookOpen, href: "/admin/magazines", color: "text-amber-600" },
@@ -53,7 +54,24 @@ export default async function AdminDashboard() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {sections.map((s) => {
-          const c = counts[s.key];
+          if ("isSettings" in s && s.isSettings) {
+            return (
+              <Link key={s.key} href={s.href}>
+                <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
+                  <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-sm font-medium text-muted-foreground">{s.label}</CardTitle>
+                    <s.icon size={20} className={s.color} />
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xl font-bold mt-2">Manage Text</p>
+                    <p className="text-xs text-muted-foreground mt-1">Edit landing page content</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          }
+
+          const c = counts[s.key as keyof typeof counts];
           return (
             <Link key={s.key} href={s.href}>
               <Card className="hover:shadow-md transition-shadow cursor-pointer">
@@ -62,10 +80,10 @@ export default async function AdminDashboard() {
                   <s.icon size={20} className={s.color} />
                 </CardHeader>
                 <CardContent>
-                  <p className="text-3xl font-bold">{c.total}</p>
+                  <p className="text-3xl font-bold">{c?.total ?? 0}</p>
                   <div className="flex items-center gap-2 mt-2">
-                    <Badge variant="default" className="text-xs">{c.published} published</Badge>
-                    {c.total - c.published > 0 && (
+                    <Badge variant="default" className="text-xs">{c?.published ?? 0} published</Badge>
+                    {c && (c.total - c.published > 0) && (
                       <Badge variant="secondary" className="text-xs">{c.total - c.published} draft</Badge>
                     )}
                   </div>

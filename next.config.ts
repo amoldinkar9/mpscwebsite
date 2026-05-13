@@ -46,9 +46,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    root: resolve(__dirname),
-  },
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
